@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC1</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .container {
+            max-width: 1500px;
+            /* margin: 1rem 2rem; */
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+        h2{
+            font-family: Comic Sans MS;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+    
+    <h1 class="text-center mt-2">Game Development - IV</h1>
+    <div class="container mt3">
+        <p>
+            In Fruit Ninja, you must have seen how satisfying it is to slice through fruits using a swipe. That swooshing cutting motion makes the game feel dynamic and responsive. But have you ever wondered how it is done? How does the game detect your swipes and translate them into cutting actions?
+<br><br>We will be adding the swipe effect in our Fruit Ninja game that depicts the cutting action.
+
+        </p>
+        <h2 style="text-align: center;color: rgb(239, 83, 63);"><u>Swipe Effect</u></h2>
+        <p>
+           We will break down the process of adding a swipe effect into 3 parts:
+        </p>
+        <ul style="font-size: 1.4rem;">
+            <li>Detect mouse movement.</li>
+            <li>Storing all the positions where the cursor has swiped.</li>
+            <li>Drawing the swipe on the screen.</li>
+        </ul>
+        <p>
+            Let’s open the code from the last class and get started.
+<br><br><b>Step 1: Detecting Mouse Movement</b>
+<br>The first thing you need to know to create a swipe effect is, is the mouse moving?
+<br><br>In Pygame when the mouse moves, it generates an event of type <b>pygame.MOUSEMOTION</b>.
+<br><br>Do you remember where were we handling all the events in our code?
+<br><br>We have a <b>for loop</b> that loops through all events.
+<br><br>Let’s check if the <b>event.type</b> is <b>pygame.MOUSEMOTION</b> when the game is in <b>play</b> state and print <b>Cursor Moved</b>!
+<br><img width="60%" src="./images/Image_1.png" alt="">
+<br><br>Let’s check the output.
+<br><b>Output:</b>
+<br><img width="60%" src="./images/Image_2.gif" alt="">
+<br><br>Amazing! Now we know when the mouse is moving.
+<br><br>Knowing the mouse is moving is cool, but to create a swipe effect, we need the exact position of the cursor(its x and y coordinates).
+
+<br><br><b>Step 2: Getting X and Y Coordinates of The Mouse Cursor</b>
+<br><b>event.pos</b> gives us the exact (x,y) coordinates of the cursor. 
+<br><br>Let’s print coordinates every time the cursor moves.
+<br><img width="60%" src="./images/Image_3.png" alt="">
+<br><br>Let’s check the output.
+<br><b>Output:</b>
+<br><img width="60%" src="./images/Image_4.gif" alt="">
+<br><br>We can now see the x and y coordinates of the cursor in the terminal. We are very close to creating a swipe effect!
+<br><br>So now detect when the mouse moves and print the x and y coordinates of the cursor, what next? 
+<br><br>We need to take all these coordinates and use them to create a smooth, continuous trail.
+<br><br>To turn these coordinates into a trail, we need to store all the positions where the cursor moves and connect them to create a line!
+
+
+<br><br><b>Step 3: Creating class Swipe</b>
+<br>Let’s create a class Swipe that keeps track of swipe positions and draws it on the screen.
+<br><img width="50%" src="./images/Image_5.png" alt="">
+<br><br>What attribute or attributes do you think the Swipe class will have?
+<br><br>It will have a positions attribute that will store all <b>swipe positions</b>. It will be a list that remembers where we moved the mouse.
+
+
+<br><br>Let’s create __init__(self) method inside the Swipe class and initialize an <b>empty list</b> called <b>self.positions</b> to store all the swipe positions.
+<br><img width="40%" src="./images/Image_6.png" alt="">
+<br><br><b>Step 4: Creating update() Method</b>
+<br>Now, let’s update the Swipe class so that it keeps adding new positions when we move the mouse. 
+<br><br>We will create an update(self,x,y) method that takes the x and y coordinates and adds them to <b>self.positions</b>.
+<br><img width="40%" src="./images/Image_7.png" alt="">
+<br><br>Now it's time to draw the swipe effect on the screen.
+
+<br><br><b>Step 5: Creating draw() Method</b>
+<br>To draw a swipe effect, we need to turn our stored positions into a smooth, connected line. And to do this, we will create a draw() method and inside it we will use <b>pygame.draw.lines()</b> to draw a line.
+<br><br><b>pygame.draw.lines(surface,color,closed,point_list,width)</b> - This function is used to draw a chain of connected lines in Pygame. This is often used to draw smooth curves, paths, or effects such as the swipe in our game of Fruit Ninja.
+        </p>
+        <ul style="font-size: 1.4rem;">
+            <li><b>surface-</b>  The Pygame surface where the lines will be drawn(usually the game screen).</li>
+            <li><b>color-</b>  The color of the lines( a tuple like (255,255,255) for white).</li>
+            <li><b>closed-</b> If True, it connects the last point to the first, forming a closed shape.</li>
+            <li><b>point_list-</b> A list of points(tuples like(x,y)) that define the path of the lines.</li>
+            <li><b>width-</b> The thickness of the lines (default is 1).</li>
+        </ul>
+        <p>
+            We will call <b>pygame.draw.lines()</b> inside the <b>draw()</b> method to draw a line using all points in <b>self.positions</b>.
+<br><img width="60%" src="./images/Image_8.png" alt="">
+<br><br>Here, we’re using the <b>pygame.draw.lines()</b> function, using <b>screen</b> as the <b>surface</b>, <b>white color</b> for the <b>line</b>, and <b>self.positions</b> to define the path. Keeping <b>closed=False</b> ensures it doesn't loop back to the start, and <b>width=2</b> gives it a clean, visible look.
+<br><br>We’ve created the Swipe class with <b>update()</b> to add positions and <b>draw()</b> to display the swipe trail.
+<br><br>Now, we need to create an object of the <b>Swipe</b> class.
+<br><br>This object will allow us to call the <b>update()</b> and <b>draw()</b> methods whenever needed.
+
+
+
+
+
+
+
+
+<br><br><b>Step 6: Creating an Object of the Swipe class and Calling Its Methods</b>
+<br>Let’s create the object of the Swipe class.
+<br><img width="40%" src="./images/Image_9.png" alt="">
+<br><br>Now, let’s call the update(x,y) method whenever the mouse moves to keep adding new positions.
+<br><img width="60%" src="./images/Image_10.png" alt="">
+<br><br>Lastly, we will call the draw() method to display the swipe on the screen.
+
+<br><img width="60%" src="./images/Image_11.png" alt="">
+
+
+<br><br>Let’s run the code and check the output.
+<br><img width="60%" src="./images/Image_12.png" alt="">
+<br><br>What’s happening?
+<br><br>This is happening since the <b>draw()</b> method attempts to draw a line even when there are no positions inside <b>self.positions</b>. 
+<br><br>To draw a line, it must contain <b>at least 2 points</b>. If there are fewer than 2 points, <b>pygame.draw.lines() can’t form a line</b>, and we get error like the one we are getting now.
+<br><br>How can we fix this?
+
+
+
+<br><br><b>Step 7: Drawing the Swipe Only When There Are Enough Positions</b>
+<br>We will add a condition inside draw() method to ensure it only draws a line if self.positions have more than 2 points.
+<br><img width="60%" src="./images/Image_13.png" alt="">
+<br><br>Let’s check the output.
+<br><br><b>Output:</b>
+<br><img width="60%" src="./images/Image_14.gif" alt="">
+
+<br><br>Now there is no error, but have you noticed something else?
+<br><br>There are too many lines on the screen! Why is this happening?
+<br><br>Well, we keep storing every single mouse movement. As a result, all these positions get connected, forming a long, messy line.
+<br><br>This creates 2 problems:
+
+        </p>
+        <ul style="font-size: 1.4rem;">
+            <li>It doesn't look good</li>
+            <li>The game might slow down with time due to memory issues.</li>
+        </ul>
+        <p>
+            How do we avoid this?
+<br><br><b>Step 8: Limiting the Length of the Swipe Trail for Smoothness</b>
+<br>To avoid cluttering the screen with too many lines, we will limit the number of positions we store.
+<br><br>We will remove the oldest position if the length of <b>self.positions</b> exceeds 4.
+<br><br>This way will only have the most recent movements, creating a short, smooth swipe.
+<br><br>You must be wondering, <b>why 4?</b>
+        </p>
+        <ul style="font-size: 1.4rem;">
+            <li>Choosing a smaller number as a comparison value for len(self.positions) (e.g., 2 or 3) would make the swipe trail very short, causing it to disappear too quickly and look choppy.</li>
+            <li>Choosing a bigger number (e.g., 10 or more) would create a longer, more persistent trail, which might make the effect look sluggish or cluttered, especially when swiping quickly.</li>
+        </ul>
+        <p>
+            But how do we remove positions?
+<br><br>We will use <b>self.positions.pop(0)</b>. 
+<br><br>pop(0) removes the first element in the list, which is the oldest position.
+
+
+
+
+
+<br><br>Let’s write the code for this.
+<br><img width="50%" src="./images/Image_15.png" alt="">
+<br><br>Here we check <b>if len(self.positions)>4</b> and if it is <b>self.positions.pop(0)</b> removes the oldest point.
+<br><br>This way, we always keep the most recent 4 positions.
+<br><br>This keeps the trail look smooth and prevents it from stretching too far across the screen.
+<br><br>Let’s check the output.
+
+
+
+
+
+
+
+
+<br><br><b>Output:</b>
+<br><img width="60%" src="./images/Image_16.gif" alt="">
+<br><br>Now it works well but there is still one issue. Did you notice?
+<br><br>When the cursor leaves the game screen, the swipe is still visible. We need to erase it when we stop swiping. 
+<br><br><b>Step 9: Clearing Swipe When Mouse Stops Moving</b>
+<br>Let’s solve this by adding an else condition to <b>MOUSEMOTION</b> event.
+<br><br>If no movement is detected, we’ll clear the swipe.
+<br><br>This can be done by resetting self.positions to an empty list.
+
+
+
+
+<br><br>Let’s write the code for this.
+<br><img width="60%" src="./images/Image_17.png" alt="">
+<br><br>The pygame.MOUSEMOTION event continuously updates the swipe.positions as the mouse moves, and when the mouse stops moving or leaves the screen, the else condition clears the swipe trail by resetting swipe.positions to an empty list.
+<br><br>Let’s check the output!
+<br><img width="60%" src="./images/Image_18.gif" alt="">
+
+        </p>
+        
+    </div>
+
+        <!-- Modals -->
+        
+        
+        
+
+     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
